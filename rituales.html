@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cosmoRaiz | Rituales y Mesas Radiónicas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #18101c;
+      --bg-violet: #25182c;
+      --bg-brown: #32221c;
+      --beige-light: #f6efe2;
+      --beige-card: #efe5d3;
+      --beige-muted: #d8c8b0;
+      --brown-text: #2e1d14;
+      --brown-accent: #6e4730;
+      --gold: #d4a656;
+      --gold-soft: rgba(212, 166, 86, 0.35);
+      --violet-accent: #523263;
+      --sidebar-width: 260px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--beige-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(114, 65, 138, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 60%, rgba(110, 71, 48, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(82, 50, 99, 0.25) 0%, transparent 50%);
+    }
+
+    .stars-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #f6efe2, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 90px 140px, #d4a656, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 180px 80px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 260px 210px, #d4a656, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 340px 50px, rgba(246, 239, 226, 0.8), rgba(0,0,0,0));
+      background-size: 450px 250px;
+      opacity: 0.45;
+      animation: twinkle 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.65; }
+    }
+
+    .mobile-header {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 64px;
+      background: rgba(24, 16, 28, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gold-soft);
+      z-index: 1000;
+      padding: 0 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: 1px solid var(--gold-soft);
+      color: var(--beige-light);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: linear-gradient(180deg, #1d1323 0%, #2b1d19 100%);
+      border-right: 1px solid var(--gold-soft);
+      padding: 32px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 999;
+      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .sidebar-brand {
+      text-align: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--gold-soft);
+    }
+
+    .sidebar-brand h1 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+    }
+
+    .sidebar-brand span {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--beige-muted);
+      margin-top: 4px;
+    }
+
+    .nav-group-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin: 22px 0 10px 10px;
+      opacity: 0.85;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      color: var(--beige-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-list a:hover, .nav-list a.active {
+      background: rgba(212, 166, 86, 0.15);
+      color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    .nav-pages {
+      border-top: 1px solid var(--gold-soft);
+      padding-top: 16px;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 6, 12, 0.7);
+      z-index: 998;
+    }
+    .overlay.active { display: block; }
+
+    .main-content {
+      margin-left: var(--sidebar-width);
+      position: relative;
+      z-index: 1;
+      padding: 40px 5vw 80px;
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto 70px;
+      background: linear-gradient(135deg, rgba(46, 29, 49, 0.85), rgba(50, 34, 28, 0.9));
+      border: 1px solid var(--gold-soft);
+      border-radius: 24px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid var(--gold);
+      border-radius: 50px;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.2;
+      color: var(--beige-light);
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--beige-muted);
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d4a656, #b38336);
+      color: #1c120c;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: inline-block;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--beige-light);
+      padding: 13px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .photo-slot {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px dashed var(--gold);
+      background: rgba(24, 16, 28, 0.65);
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--beige-muted);
+    }
+
+    .photo-slot-sm {
+      min-height: 185px;
+      margin-bottom: 18px;
+      border-radius: 14px;
+      background: rgba(46, 29, 20, 0.08);
+      border-color: rgba(110, 71, 48, 0.45);
+      color: var(--brown-accent);
+    }
+
+    .photo-slot span { font-size: 0.82rem; }
+    .photo-slot code { display: block; margin-top: 6px; font-size: 0.75rem; opacity: 0.75; }
+
+    .section { max-width: 1120px; margin: 0 auto 80px; }
+
+    .section-header { text-align: center; margin-bottom: 42px; }
+    .section-header .subtitle {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.78rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .section-header h3 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+      color: var(--beige-light);
+    }
+    .section-header p {
+      color: var(--beige-muted);
+      max-width: 650px;
+      margin: 12px auto 0;
+      font-size: 0.95rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+    }
+
+    .card {
+      background: var(--beige-light);
+      color: var(--brown-text);
+      border-radius: 20px;
+      padding: 28px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover { transform: translateY(-5px); }
+
+    .card-tag {
+      display: inline-block;
+      background: var(--violet-accent);
+      color: var(--beige-light);
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .card h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.28rem;
+      color: var(--brown-text);
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--brown-accent);
+      margin-bottom: 14px;
+    }
+
+    .price small { font-size: 0.85rem; font-weight: 500; }
+
+    .card-meta {
+      list-style: none;
+      margin: 14px 0 20px;
+      border-top: 1px solid rgba(110, 71, 48, 0.2);
+      padding-top: 14px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-meta li strong {
+      color: var(--violet-accent);
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      letter-spacing: 0.8px;
+      display: block;
+    }
+
+    .card-btn {
+      display: block;
+      text-align: center;
+      background: var(--brown-text);
+      color: var(--beige-light);
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .card-btn:hover { background: var(--violet-accent); }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid var(--gold-soft);
+      color: var(--beige-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 920px) {
+      .mobile-header { display: flex; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-content { margin-left: 0; padding-top: 90px; }
+      .hero { grid-template-columns: 1fr; padding: 30px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-bg"></div>
+
+  <header class="mobile-header">
+    <a href="index.html" class="brand-logo">cosmoRaiz</a>
+    <button class="menu-toggle" id="menuBtn">☰ Menú</button>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="sidebar-brand">
+        <h1>cosmoRaiz</h1>
+        <span>Alquimia &amp; Energía</span>
+      </div>
+
+      <p class="nav-group-title">En esta página</p>
+      <ul class="nav-list">
+        <li><a href="#mesas-radionicas">✦ Mesas Radiónicas</a></li>
+        <li><a href="#limpieza-proteccion">✦ Limpieza y Protección</a></li>
+        <li><a href="#rituales-amor">✦ Amor y Vínculos</a></li>
+        <li><a href="#abundancia-caminos">✦ Abundancia y Caminos</a></li>
+      </ul>
+
+      <p class="nav-group-title">Otras Secciones</p>
+      <ul class="nav-list nav-pages">
+        <li><a href="index.html">☽ Tarot, Runas y Akáshicos</a></li>
+        <li><a href="cursos.html">✧ Cursos y Formaciones</a></li>
+        <li><a href="rituales.html" class="active">✺ Rituales y Mesas Radiónicas</a></li>
+      </ul>
+    </div>
+
+    <div style="font-size: 0.78rem; color: var(--beige-muted); text-align: center;">
+      Trabajos personalizados a distancia
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <section class="hero">
+      <div>
+        <span class="hero-badge">✺ Armonización &amp; Alta Magia</span>
+        <h2>Rituales y Mesas Radiónicas para mover tu energía</h2>
+        <p>Trabajos energéticos realizados con compromiso, geometría sagrada, velomancia y herbolaria para destrabar caminos, limpiar densidades y armonizar vínculos o proyectos.</p>
+        <div class="hero-actions">
+          <a href="#mesas-radionicas" class="btn-primary">Ver Mesas Radiónicas</a>
+          <a href="#limpieza-proteccion" class="btn-outline">Explorar Rituales</a>
+        </div>
+      </div>
+
+      <div class="photo-slot">
+        <span>✺ Espacio para tu foto de altar o mesa radiónica</span>
+        <code>Reemplazar con: &lt;img src="img/rituales-portada.jpg" alt="Rituales cosmoRaiz"&gt;</code>
+      </div>
+    </section>
+
+    <!-- MESAS RADIÓNICAS -->
+    <section class="section" id="mesas-radionicas">
+      <div class="section-header">
+        <span class="subtitle">Geometría Sagrada &amp; Radiestesia</span>
+        <h3>Mesas Radiónicas</h3>
+        <p>Herramientas cuánticas de armonización profunda que trabajan sobre el campo energético de personas, vínculos, hogares o negocios.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Mesa Armonización</span>
+              <code>img/mesa-armonizacion.jpg</code>
+            </div>
+            <span class="card-tag">Sesión Integral</span>
+            <h4>Mesa Radiónica de Armonización</h4>
+            <div class="price">Consultar <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Enfoque</strong>Limpieza de chakras, corte de energías densas, equilibrio emocional y elevación vibracional.</li>
+              <li><strong>Entrega</strong>Informe detallado por audio y foto del trabajo realizado en la mesa.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20consultar%20por%20la%20Mesa%20Radi%C3%B3nica%20de%20Armonizaci%C3%B3n" target="_blank" class="card-btn">Consultar Mesa Radiónica</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Mesa Prosperidad</span>
+              <code>img/mesa-prosperidad.jpg</code>
+            </div>
+            <span class="card-tag">Abundancia &amp; Proyectos</span>
+            <h4>Mesa Radiónica de Prosperidad y Apertura</h4>
+            <div class="price">Consultar <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Enfoque</strong>Desbloqueo de estancamientos económicos, laborales o de emprendimientos.</li>
+              <li><strong>Entrega</strong>Registro fotográfico del circuito activado + devolución completa en audio.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20consultar%20por%20la%20Mesa%20Radi%C3%B3nica%20de%20Prosperidad" target="_blank" class="card-btn">Consultar Mesa Prosperidad</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Mesa Vincular</span>
+              <code>img/mesa-vincular.jpg</code>
+            </div>
+            <span class="card-tag">Sanación de Lazos</span>
+            <h4>Mesa Radiónica Vincular / Familiar</h4>
+            <div class="price">Consultar <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Enfoque</strong>Transmutación de conflictos, limpieza de interferencias y armonización de la comunicación entre dos personas.</li>
+              <li><strong>Entrega</strong>Devolución personalizada con audios y fotos del proceso.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20consultar%20por%20la%20Mesa%20Radi%C3%B3nica%20Vincular" target="_blank" class="card-btn">Consultar Mesa Vincular</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- LIMPIEZA Y PROTECCIÓN -->
+    <section class="section" id="limpieza-proteccion">
+      <div class="section-header">
+        <span class="subtitle">Purificación Energética</span>
+        <h3>Limpieza y Protección</h3>
+        <p>Rituales orientados a liberar cargas pesadas, envidias, cansancio energético y sellar tu campo áurico.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Limpieza Profunda</span>
+              <code>img/ritual-limpieza.jpg</code>
+            </div>
+            <span class="card-tag">Velomancia &amp; Hierbas</span>
+            <h4>Limpieza Energética Profunda + Escudo</h4>
+            <div class="price">Consultar <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Propósito</strong>Remover larvas astrales, bloqueos por terceros, mal de ojo y pesadez acumulada.</li>
+              <li><strong>Incluye</strong>Trabajo en altar con velas consagradas, lectura de restos y devolución por WhatsApp.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20consultar%20por%20el%20Ritual%20de%20Limpieza%20Energ%C3%A9tica" target="_blank" class="card-btn">Solicitar Limpieza Energética</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Corte de Lazos</span>
+              <code>img/ritual-corte.jpg</code>
+            </div>
+            <span class="card-tag">Liberación</span>
+            <h4>Ritual de Corte de Lazos y Soltar</h4>
+            <div class="price">Consultar <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Propósito</strong>Cerrar ciclos pasados, liberar dependencias emocionales y recuperar tu energía vital.</li>
+              <li><strong>Incluye</strong>Registro en foto y video del ritual + guía de acompañamiento posterior.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20consultar%20por%20el%20Ritual%20de%20Corte%20de%20Lazos" target="_blank" class="card-btn">Solicitar Corte de Lazos</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- AMOR Y VÍNCULOS -->
+    <section class="section" id="rituales-amor">
+      <div class="section-header">
+        <span class="subtitle">Armonía Afectiva</span>
+        <h3>Rituales de Amor y Endulzamiento</h3>
+        <p>Trabajos amorosos respetando el libre albedrío para suavizar asperezas, atraer el amor sano o fortalecer la pareja.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Endulzamiento</span>
+              <code>img/ritual-endulzamiento.jpg</code>
+            </div>
+            <span class="card-tag">Armonización</span>
+            <h4>Endulzamiento y Armonización de Pareja</h4>
+            <div class="price">Consultar <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Propósito</strong>Disolver orgullos, frialdad o discusiones recientes, favoreciendo el diálogo y la ternura.</li>
+              <li><strong>Incluye</strong>Evidencia fotográfica del altar y lectura de evolución.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20consultar%20por%20el%20Endulzamiento%20de%20Pareja" target="_blank" class="card-btn">Consultar Endulzamiento</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Amor Propio</span>
+              <code>img/ritual-amor-propio.jpg</code>
+            </div>
+            <span class="card-tag">Magnetismo</span>
+            <h4>Ritual de Amor Propio y Atracción</h4>
+            <div class="price">Consultar <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Propósito</strong>Elevar tu autoestima, magnetismo personal y abrir caminos hacia vínculos recíprocos y sanos.</li>
+              <li><strong>Incluye</strong>Trabajo ritual completo + baño energético sugerido.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20consultar%20por%20el%20Ritual%20de%20Amor%20Propio" target="_blank" class="card-btn">Consultar Ritual Amor Propio</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABUNDANCIA Y APERTURA DE CAMINOS -->
+    <section class="section" id="abundancia-caminos">
+      <div class="section-header">
+        <span class="subtitle">Expansión &amp; Éxito</span>
+        <h3>Abundancia y Apertura de Caminos</h3>
+        <p>Impulso energético para destrabar oportunidades laborales, ventas, juicios, mudanzas o nuevos comienzos.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Abre Caminos</span>
+              <code>img/ritual-abrecaminos.jpg</code>
+            </div>
+            <span class="card-tag">Destrabe</span>
+            <h4>Ritual Abre Caminos Integral</h4>
+            <div class="price">Consultar <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Propósito</strong>Despejar obstáculos invisibles cuando sentís que todo se frena a último momento.</li>
+              <li><strong>Incluye</strong>Fotos del proceso + interpretación de velas y devolución en audio.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20consultar%20por%20el%20Ritual%20Abre%20Caminos" target="_blank" class="card-btn">Solicitar Abre Caminos</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Abundancia</span>
+              <code>img/ritual-abundancia.jpg</code>
+            </div>
+            <span class="card-tag">Prosperidad</span>
+            <h4>Ritual de Abundancia y Flourish Económico</h4>
+            <div class="price">Consultar <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Propósito</strong>Activar el flujo del dinero, atraer clientes y potenciar proyectos comerciales.</li>
+              <li><strong>Incluye</strong>Ritual de altar + recomendación de amuleto personal.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20consultar%20por%20el%20Ritual%20de%20Abundancia" target="_blank" class="card-btn">Solicitar Ritual Abundancia</a>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>cosmoRaiz</strong> · Rituales, Mesas Radiónicas y Armonización Energética</p>
+    </footer>
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const navLinks = document.querySelectorAll('.nav-list a');
+
+    function toggleMenu() {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('active');
+    }
+
+    menuBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 920) {
+          sidebar.classList.remove('open');
+          overlay.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

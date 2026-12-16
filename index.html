@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cosmoRaiz | Tarot, Runas y Registros Akáshicos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #18101c;
+      --bg-violet: #25182c;
+      --bg-brown: #32221c;
+      --beige-light: #f6efe2;
+      --beige-card: #efe5d3;
+      --beige-muted: #d8c8b0;
+      --brown-text: #2e1d14;
+      --brown-accent: #6e4730;
+      --gold: #d4a656;
+      --gold-soft: rgba(212, 166, 86, 0.35);
+      --violet-accent: #523263;
+      --sidebar-width: 260px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--beige-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(114, 65, 138, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 60%, rgba(110, 71, 48, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(82, 50, 99, 0.25) 0%, transparent 50%);
+    }
+
+    /* Fondo de estrellitas */
+    .stars-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #f6efe2, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 90px 140px, #d4a656, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 180px 80px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 260px 210px, #d4a656, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 340px 50px, rgba(246, 239, 226, 0.8), rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 410px 170px, #ffffff, rgba(0,0,0,0));
+      background-size: 450px 250px;
+      opacity: 0.45;
+      animation: twinkle 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.65; }
+    }
+
+    /* Navegación Responsiva: Vertical en Desktop, Deslizable en Móvil */
+    .mobile-header {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: rgba(24, 16, 28, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gold-soft);
+      z-index: 1000;
+      padding: 0 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: 1px solid var(--gold-soft);
+      color: var(--beige-light);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: linear-gradient(180deg, #1d1323 0%, #2b1d19 100%);
+      border-right: 1px solid var(--gold-soft);
+      padding: 32px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 999;
+      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .sidebar-brand {
+      text-align: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--gold-soft);
+    }
+
+    .sidebar-brand h1 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+    }
+
+    .sidebar-brand span {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--beige-muted);
+      margin-top: 4px;
+    }
+
+    .nav-group-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin: 22px 0 10px 10px;
+      opacity: 0.85;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      color: var(--beige-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-list a:hover,
+    .nav-list a.active {
+      background: rgba(212, 166, 86, 0.15);
+      color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    .nav-pages {
+      border-top: 1px solid var(--gold-soft);
+      padding-top: 16px;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 6, 12, 0.7);
+      z-index: 998;
+    }
+
+    .overlay.active {
+      display: block;
+    }
+
+    /* Contenido Principal */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      position: relative;
+      z-index: 1;
+      padding: 40px 5vw 80px;
+    }
+
+    /* Hero / Portada */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto 70px;
+      background: linear-gradient(135deg, rgba(46, 29, 49, 0.85), rgba(50, 34, 28, 0.9));
+      border: 1px solid var(--gold-soft);
+      border-radius: 24px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid var(--gold);
+      border-radius: 50px;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.2;
+      color: var(--beige-light);
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--beige-muted);
+      font-size: 1rem;
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d4a656, #b38336);
+      color: #1c120c;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 166, 86, 0.35);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--beige-light);
+      padding: 13px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 166, 86, 0.12);
+    }
+
+    /* Espacio listo para subir tu foto */
+    .photo-slot {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px dashed var(--gold);
+      background: rgba(24, 16, 28, 0.65);
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--beige-muted);
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    .photo-slot-sm {
+      min-height: 180px;
+      margin-bottom: 18px;
+      border-radius: 14px;
+      background: rgba(46, 29, 20, 0.08);
+      border-color: rgba(110, 71, 48, 0.45);
+      color: var(--brown-accent);
+    }
+
+    .photo-slot span {
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+    }
+
+    .photo-slot code {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      opacity: 0.75;
+    }
+
+    /* Secciones */
+    .section {
+      max-width: 1120px;
+      margin: 0 auto 80px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-header .subtitle {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.78rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-header h3 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+      color: var(--beige-light);
+    }
+
+    .section-header p {
+      color: var(--beige-muted);
+      max-width: 640px;
+      margin: 12px auto 0;
+      font-size: 0.95rem;
+    }
+
+    /* Tarjetas estilo pergamino beige y detalles marrones/dorados */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+    }
+
+    .card {
+      background: var(--beige-light);
+      color: var(--brown-text);
+      border-radius: 20px;
+      padding: 28px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: var(--violet-accent);
+      color: var(--beige-light);
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .card h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: var(--brown-text);
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--brown-accent);
+      margin-bottom: 14px;
+    }
+
+    .price small {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .card-meta {
+      list-style: none;
+      margin: 14px 0 20px;
+      border-top: 1px solid rgba(110, 71, 48, 0.2);
+      padding-top: 14px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-meta li strong {
+      color: var(--violet-accent);
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      letter-spacing: 0.8px;
+      display: block;
+    }
+
+    .card-btn {
+      display: block;
+      text-align: center;
+      background: var(--brown-text);
+      color: var(--beige-light);
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .card-btn:hover {
+      background: var(--violet-accent);
+    }
+
+    /* Caja informativa de Opciones de Sesión */
+    .options-banner {
+      margin-top: 30px;
+      background: linear-gradient(135deg, rgba(82, 50, 99, 0.55), rgba(50, 34, 28, 0.75));
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .options-banner h5 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .options-banner p {
+      font-size: 0.9rem;
+      color: var(--beige-light);
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid var(--gold-soft);
+      color: var(--beige-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Responsive Móvil y Tablet */
+    @media (max-width: 920px) {
+      .mobile-header {
+        display: flex;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding-top: 90px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 30px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-bg"></div>
+
+  <!-- Barra superior móvil -->
+  <header class="mobile-header">
+    <a href="index.html" class="brand-logo">cosmoRaiz</a>
+    <button class="menu-toggle" id="menuBtn" aria-label="Abrir menú">
+      <span>☰ Menú</span>
+    </button>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Menú Vertical en Desktop / Deslizable en Móvil -->
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="sidebar-brand">
+        <h1>cosmoRaiz</h1>
+        <span>Guía &amp; Oráculo</span>
+      </div>
+
+      <p class="nav-group-title">En esta página</p>
+      <ul class="nav-list">
+        <li><a href="#tarot-general">✦ Tarot General</a></li>
+        <li><a href="#preguntas-puntuales">✦ Preguntas Puntuales</a></li>
+        <li><a href="#tarot-vincular">✦ Tarot Vincular</a></li>
+        <li><a href="#runas">✦ Tiradas de Runas</a></li>
+        <li><a href="#registros-akashicos">✦ Registros Akáshicos</a></li>
+      </ul>
+
+      <p class="nav-group-title">Otras Secciones</p>
+      <ul class="nav-list nav-pages">
+        <li><a href="index.html" class="active">☽ Tarot, Runas y Akáshicos</a></li>
+        <li><a href="cursos.html">✧ Cursos y Formaciones</a></li>
+        <li><a href="rituales.html">✺ Rituales y Mesas Radiónicas</a></li>
+      </ul>
+    </div>
+
+    <div style="font-size: 0.78rem; color: var(--beige-muted); text-align: center;">
+      Consultas personalizadas online
+    </div>
+  </aside>
+
+  <!-- Contenido Principal -->
+  <main class="main-content">
+
+    <!-- Portada con espacio para foto principal -->
+    <section class="hero">
+      <div>
+        <span class="hero-badge">✦ Lecturas &amp; Canalización</span>
+        <h2>Claridad espiritual para tu camino y tus vínculos</h2>
+        <p>Un espacio de acompañamiento consciente a través del Tarot evolutivo, las Runas ancestrales y la apertura de Registros Akáshicos. Elegí la modalidad que mejor resuene con tu momento presente.</p>
+        <div class="hero-actions">
+          <a href="#tarot-general" class="btn-primary">Explorar Lecturas</a>
+          <a href="#registros-akashicos" class="btn-outline">Registros y Runas</a>
+        </div>
+      </div>
+
+      <!-- Reemplazá este bloque con tu etiqueta <img src="tu-foto-portada.jpg" alt="cosmoRaiz"> -->
+      <div class="photo-slot">
+        <span>✦ Espacio para tu foto de portada o altar</span>
+        <code>Reemplazar con: &lt;img src="img/portada.jpg" alt="cosmoRaiz"&gt;</code>
+      </div>
+    </section>
+
+    <!-- 1. TAROT GENERAL -->
+    <section class="section" id="tarot-general">
+      <div class="section-header">
+        <span class="subtitle">Lecturas Completas</span>
+        <h3>Tarot General</h3>
+        <p>Sesiones diseñadas para observar tu panorama energético actual, destrabar bloqueos y recibir orientación del oráculo.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Tarot En Vivo</span>
+              <code>img/tarot-vivo.jpg</code>
+            </div>
+            <span class="card-tag">En Vivo · 1 Hora</span>
+            <h4>Sesión Profunda en Vivo</h4>
+            <div class="price">$40.000 <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Modalidad</strong>Videollamada con cámara para conectar mejor con la lectura, mostrando las cartas que salen en el momento.</li>
+              <li><strong>Enfoque</strong>A elección: Opción 1 o Opción 2.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20reservar%20la%20Sesi%C3%B3n%20Profunda%20en%20Vivo%20(1%20hora)" target="_blank" class="card-btn">Reservar Sesión en Vivo</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Sesión Completa</span>
+              <code>img/tarot-completa.jpg</code>
+            </div>
+            <span class="card-tag">Diferida · 1 Hora</span>
+            <h4>Sesión Completa Foto y Audio</h4>
+            <div class="price">$30.000 <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Modalidad</strong>Envío de fotografías detalladas de las tiradas junto con audios explicativos por WhatsApp.</li>
+              <li><strong>Enfoque</strong>A elección: Opción 1 o Opción 2.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20reservar%20la%20Sesi%C3%B3n%20Completa%20Foto%20y%20Audio" target="_blank" class="card-btn">Reservar Sesión Completa</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Lectura 30 Min</span>
+              <code>img/tarot-30min.jpg</code>
+            </div>
+            <span class="card-tag">30 Minutos</span>
+            <h4>Lectura General 30 Minutos</h4>
+            <div class="price">$25.000 <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Modalidad</strong>Lectura focalizada para ordenar prioridades y recibir guía concreta en media hora.</li>
+              <li><strong>Enfoque</strong>A elección: Opción 1 o Opción 2.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20reservar%20la%20Lectura%20General%20de%2030%20Minutos" target="_blank" class="card-btn">Reservar Lectura 30 Min</a>
+        </article>
+      </div>
+
+      <div class="options-banner">
+        <div>
+          <h5>✦ Opción 1 · Campo Energético + Preguntas</h5>
+          <p>Lectura integral de tu campo energético actual, respuestas a tus preguntas específicas y mensaje de cierre con Oráculo.</p>
+        </div>
+        <div>
+          <h5>✦ Opción 2 · Preguntas Ilimitadas + Oráculo</h5>
+          <p>Espacio libre para realizar todas las preguntas que desees durante el tiempo de la sesión, acompañado de guía con Oráculo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS PUNTUALES -->
+    <section class="section" id="preguntas-puntuales">
+      <div class="section-header">
+        <span class="subtitle">Consultas Asincrónicas</span>
+        <h3>Preguntas Puntuales</h3>
+        <p>Tres formas prácticas de consultar por WhatsApp sin necesidad de estar conectada al momento de la tirada.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Pack 3 Preguntas</span>
+              <code>img/pack-3-preguntas.jpg</code>
+            </div>
+            <span class="card-tag">Diferida · WhatsApp</span>
+            <h4>Pack 3 Preguntas Puntuales</h4>
+            <div class="price">$20.000 <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Entrega</strong>Registro fotográfico + audios detallados por consulta vía WhatsApp.</li>
+              <li><strong>Qué incluye</strong>Orientación directa, detallada y comprensiva para 3 inquietudes o áreas específicas de tu vida.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20consultar%20por%20el%20Pack%20de%203%20Preguntas%20Puntuales" target="_blank" class="card-btn">Consultar Pack 3 Preguntas</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto 1 Pregunta</span>
+              <code>img/1-pregunta.jpg</code>
+            </div>
+            <span class="card-tag">Respuesta Rápida</span>
+            <h4>1 Pregunta Puntual</h4>
+            <div class="price">$10.000 <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Entrega</strong>Imagen de la tirada + audio explicativo focalizado vía WhatsApp.</li>
+              <li><strong>Qué incluye</strong>Respuesta concreta, clara y evolutiva para destrabar una incertidumbre del momento.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20hacer%201%20Pregunta%20Puntual" target="_blank" class="card-btn">Consultar 1 Pregunta</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Energía / Embarazo</span>
+              <code>img/energia-embarazo.jpg</code>
+            </div>
+            <span class="card-tag">Cuidado Energético</span>
+            <h4>Embarazo o Cómo Está Tu Energía</h4>
+            <div class="price">$15.000 <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Entrega</strong>Registro fotográfico + audio explicativo vía WhatsApp (no requiere conexión simultánea).</li>
+              <li><strong>Qué incluye</strong>Lectura del campo energético ante malestar o acompañamiento sensible durante el embarazo.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20reservar%20la%20lectura%20de%20Embarazo%20o%20Campo%20Energ%C3%A9tico" target="_blank" class="card-btn">Reservar Lectura Energética</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. TAROT VINCULAR -->
+    <section class="section" id="tarot-vincular">
+      <div class="section-header">
+        <span class="subtitle">Amor, Pareja y Relaciones</span>
+        <h3>Tarot Vincular</h3>
+        <p>Una mirada profunda sobre la dinámica entre dos personas: pensamientos, emociones, bloqueos y proyección del vínculo.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Vincular Profunda</span>
+              <code>img/vincular-profunda.jpg</code>
+            </div>
+            <span class="card-tag">En Vivo · 50 Minutos</span>
+            <h4>Lectura Vincular Profunda</h4>
+            <div class="price">$20.000 <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Modalidad</strong>Sesión interactiva hablada en tiempo real (50 minutos).</li>
+              <li><strong>Qué incluye</strong>Estado actual y raíces del vínculo, exploración de bloqueos/patrones, proyección futura y 50 minutos de preguntas abiertas.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20reservar%20la%20Lectura%20Vincular%20Profunda" target="_blank" class="card-btn">Reservar Vincular Profunda</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Vincular Express</span>
+              <code>img/vincular-express.jpg</code>
+            </div>
+            <span class="card-tag">Diferida · Foto y Audio</span>
+            <h4>Vincular Express Audio y Foto</h4>
+            <div class="price">$15.000 <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Requisitos</strong>Datos de ambas personas (asincrónica, no requiere presencia).</li>
+              <li><strong>Qué incluye</strong>Energía actual de la conexión, mente (qué piensa), corazón (qué siente), acción (próximos pasos) y 1 pregunta puntual de cierre.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20reservar%20la%20Lectura%20Vincular%20Express" target="_blank" class="card-btn">Reservar Vincular Express</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. TIRADAS DE RUNAS -->
+    <section class="section" id="runas">
+      <div class="section-header">
+        <span class="subtitle">Sabiduría Ancestral Nórdica</span>
+        <h3>Lecturas de Runas</h3>
+        <p>Los símbolos sagrados del Futhark antiguo brindan mensajes directos, profundos y reveladores para decisiones clave.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Runas Consejo</span>
+              <code>img/runas-consejo.jpg</code>
+            </div>
+            <span class="card-tag">Oráculo Rúnico</span>
+            <h4>Tirada de las Tres Nornas</h4>
+            <div class="price">Consultar <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Enfoque</strong>Pasado (origen de la situación), Presente (desafío actual) y Futuro potencial (hacia dónde conduce tu acción).</li>
+              <li><strong>Entrega</strong>Foto de las runas extraídas + audio interpretativo vía WhatsApp.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20consultar%20por%20la%20Tirada%20de%20Runas" target="_blank" class="card-btn">Consultar Tirada de Runas</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Cruz Rúnica</span>
+              <code>img/cruz-runica.jpg</code>
+            </div>
+            <span class="card-tag">Lectura Completa</span>
+            <h4>Cruz Rúnica de Guía y Propósito</h4>
+            <div class="price">Consultar <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Enfoque</strong>Análisis de 5 runas sobre obstáculos ocultos, recursos internos, influencia externa y consejo del alma.</li>
+              <li><strong>Entrega</strong>Fotografía detallada + audios explicativos personalizados.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20consultar%20por%20la%20Cruz%20R%C3%BAnica" target="_blank" class="card-btn">Consultar Cruz Rúnica</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. REGISTROS AKÁSHICOS -->
+    <section class="section" id="registros-akashicos">
+      <div class="section-header">
+        <span class="subtitle">Memoria del Alma</span>
+        <h3>Registros Akáshicos</h3>
+        <p>Canalización amorosa desde el archivo energético del alma para comprender aprendizajes, liberar memorias y sanar relaciones.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Akáshicos Individual</span>
+              <code>img/akashicos-individual.jpg</code>
+            </div>
+            <span class="card-tag">Canalización Personal</span>
+            <h4>Registros Akáshicos Individual</h4>
+            <div class="price">Consultar <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Propósito</strong>Comprender bloqueos repetitivos, dones del alma, propósito de vida y recibir guía de tus Maestros y Guías.</li>
+              <li><strong>Modalidad</strong>En vivo o diferida con envío de audios completos de la canalización.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20reservar%20una%20lectura%20de%20Registros%20Ak%C3%A1shicos%20Individual" target="_blank" class="card-btn">Consultar Lectura Individual</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="photo-slot photo-slot-sm">
+              <span>Foto Akáshicos Vincular</span>
+              <code>img/akashicos-vincular.jpg</code>
+            </div>
+            <span class="card-tag">Sanación de Lazos</span>
+            <h4>Registros Akáshicos Vincular</h4>
+            <div class="price">Consultar <small>ARS</small></div>
+            <ul class="card-meta">
+              <li><strong>Propósito</strong>Explorar el acuerdo álmico entre dos personas (pareja, familia o vínculos significativos), aprendizajes compartidos y liberación de cargas.</li>
+              <li><strong>Modalidad</strong>Canalización profunda con devolución detallada en audios o sesión hablada.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/?text=Hola%20cosmoRaiz!%20Quiero%20reservar%20una%20lectura%20de%20Registros%20Ak%C3%A1shicos%20Vincular" target="_blank" class="card-btn">Consultar Lectura Vincular</a>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>cosmoRaiz</strong> · Tarot, Runas, Registros Akáshicos, Rituales y Formaciones</p>
+      <p style="margin-top: 6px; font-size: 0.8rem;">Recordá reemplazar <code>https://wa.me/</code> por tu número con código de país (ej. <code>https://wa.me/54911...</code>).</p>
+    </footer>
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const navLinks = document.querySelectorAll('.nav-list a');
+
+    function toggleMenu() {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('active');
+    }
+
+    menuBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 920) {
+          sidebar.classList.remove('open');
+          overlay.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
